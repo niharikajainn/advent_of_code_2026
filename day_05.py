@@ -64,7 +64,7 @@ def app(curr, num):
 
 buttons = open("aoc_5.txt").read().strip().split(" ")
 
-def microwave(max_presses = None):
+def microwave(max_presses, max_digits):
 	reachable = set()
 	frontier = deque()
 
@@ -73,13 +73,13 @@ def microwave(max_presses = None):
 	num_on_level = 1
 
 	i = 0
-	while (not max_presses or i < max_presses) and frontier:
+	while (max_presses is None or i < max_presses) and frontier:
 		for _ in range(num_on_level):
 			val = frontier.popleft()
 			for button in buttons:
 				new_val = parse_button(val, button)
 				if new_val not in reachable:
-					if max_presses or len(str(new_val)) < 5:
+					if max_digits is None or len(str(new_val)) < max_digits:
 						frontier.append(new_val)
 						reachable.add(new_val)
 		num_on_level = len(frontier)
@@ -91,11 +91,14 @@ def microwave(max_presses = None):
 
 
 def part_one():
-	print(microwave(3))
+	print(microwave(3, None))
 
 
 def part_two():
-	print(microwave())
+	print(microwave(None, 5))
 
 part_one()
 part_two()
+
+
+
